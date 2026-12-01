@@ -1,0 +1,44 @@
+{
+  "name": "sonata-vue-components",
+  "version": "0.1.0",
+  "description": "Vue Components styled with Sonata CSS.",
+  "keywords": ["sonata", "sonatacss", "vue", "components", "forms", "ui"],
+  "homepage": "https://github.com/alexcandelas/sonata-vue-components",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexcandelas/sonata-vue-components.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alexcandelas/sonata-vue-components/issues"
+  },
+  "license": "MIT",
+  "author": "Alex Candelas <axcandelas@gmail.com>",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/sonata-vue-components.es.js"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "build": "vite build && vue-tsc --declaration --emitDeclarationOnly",
+    "dev": "vite build --watch",
+    "prepublishOnly": "pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "prettier": "3.9.6",
+    "prettier-plugin-organize-imports": "^4.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8",
+    "vue-tsc": "^3.3.9"
+  },
+  "peerDependencies": {
+    "sonatacss": "^0.4.0",
+    "vue": "^3.5.26"
+  },
+  "files": ["dist"],
+  "sideEffects": false
+}
