@@ -28,6 +28,7 @@ export { default as SFieldErrors } from './components/SFieldErrors.vue';
 export { default as SFileField } from './components/SFileField.vue';
 export { default as SForm } from './components/SForm.vue';
 export { default as SFormButton } from './components/SFormButton.vue';
+export { default as SFormControl } from './components/SFormControl.vue';
 export { default as SRadio } from './components/SRadio.vue';
 export { default as SSelect } from './components/SSelect.vue';
 export { default as SSwitch } from './components/SSwitch.vue';
