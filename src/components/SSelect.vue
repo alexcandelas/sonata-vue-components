@@ -111,7 +111,7 @@
         }
 
         if (!Array.isArray(props.options)) {
-            throwInvalidOptionsError();
+            throw new Error(`Sonata Vue Components: Missing "options" prop for "${internalState.name}" select field.`);
         }
 
         return props.options.map((entry) => {
@@ -139,7 +139,7 @@
                 return normalizeOptionsGroup(null, entry);
             }
 
-            throwInvalidOptionsError();
+            throw new Error(`Sonata Vue Components: Invalid "options" prop for "${internalState.name}" select field.`);
         });
     }
 
@@ -185,9 +185,5 @@
             options: normalizeRawOptions(options),
             disabled: disabled ?? false,
         };
-    }
-
-    function throwInvalidOptionsError(): never {
-        throw new Error(`Sonata Vue Components: Invalid "options" prop for the "${internalState.name}" select field.`);
     }
 </script>
