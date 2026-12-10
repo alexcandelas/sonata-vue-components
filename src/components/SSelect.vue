@@ -11,7 +11,7 @@
         :aria-describedby="describedBy"
         v-model="internalState.value"
     >
-        <slot name="options">
+        <slot>
             <option v-if="showPlaceholder" value="" :disabled="!selectablePlaceholder">
                 {{ computedPlaceholder }}
             </option>
