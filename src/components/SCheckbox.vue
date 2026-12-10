@@ -2,7 +2,7 @@
     <template v-if="hasOptions">
         <slot :options="computedOptions" :input="CheckboxVnode">
             <fieldset v-bind="$attrs" :disabled="disabled" :aria-describedby="describedBy">
-                <legend :class="legendClass">{{ label }}</legend>
+                <legend v-if="label" :class="legendClass">{{ label }}</legend>
                 <label
                     v-for="{ label: optionLabel, value, disabled } in computedOptions"
                     :key="value"

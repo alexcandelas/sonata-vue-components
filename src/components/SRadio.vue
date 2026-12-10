@@ -1,7 +1,7 @@
 <template>
     <slot :options="computedOptions" :input="RadioVnode">
         <fieldset v-bind="$attrs" :disabled="disabled" :aria-describedby="describedBy">
-            <legend :class="legendClass">{{ label }}</legend>
+            <legend v-if="label" :class="legendClass">{{ label }}</legend>
             <label
                 v-for="{ label: optionLabel, value, disabled } in computedOptions"
                 :key="value"
