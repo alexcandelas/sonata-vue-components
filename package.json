@@ -1,8 +1,15 @@
 {
   "name": "sonata-vue-components",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vue Components styled with Sonata CSS.",
-  "keywords": ["sonata", "sonatacss", "vue", "components", "forms", "ui"],
+  "keywords": [
+    "sonata",
+    "sonatacss",
+    "vue",
+    "components",
+    "forms",
+    "ui"
+  ],
   "homepage": "https://github.com/alexcandelas/sonata-vue-components",
   "repository": {
     "type": "git",
@@ -39,6 +46,8 @@
     "sonatacss": "^0.4.0",
     "vue": "^3.5.26"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "sideEffects": false
 }
