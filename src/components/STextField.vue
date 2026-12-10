@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-    import { computed } from 'vue';
+    import { computed, type HTMLAttributes } from 'vue';
     import { useFieldInternalState } from '../composables/fieldInternalState';
     import { useFieldRegistration } from '../composables/fieldRegistration';
     import { useFieldValidation } from '../composables/fieldValidation';
@@ -23,7 +23,7 @@
 
     type ModelValue = string | null | undefined;
 
-    type InputMode = 'search' | 'numeric' | 'decimal' | 'text' | 'email' | 'tel' | 'url' | 'none' | undefined;
+    type InputMode = HTMLAttributes['inputmode'];
 
     interface TextFieldProps extends FieldProps<ModelValue> {
         inputmode?: InputMode;
