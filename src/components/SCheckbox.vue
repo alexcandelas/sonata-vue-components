@@ -37,22 +37,19 @@
 
 <script setup lang="ts">
     import { isObject, kebabCase } from 'sonatacss/utils';
-    import { type Component, computed, defineComponent, h, type HTMLAttributes, type PropType } from 'vue';
+    import { computed, defineComponent, h, type HTMLAttributes, type PropType } from 'vue';
     import { useFieldInternalState } from '../composables/fieldInternalState';
     import { useFieldRegistration } from '../composables/fieldRegistration';
     import { useFieldValidation } from '../composables/fieldValidation';
-    import { toArray } from '../utils/toArray';
-    import type { ChoiceOptionsProp, ChoiceValue, ComputedChoiceOption } from '../types/choice';
+    import type { ChoiceDefaultSlot, ChoiceOptionsProp, ChoiceValue, ComputedChoiceOption } from '../types/choice';
     import type { FieldProps } from '../types/form';
     import { prepareChoiceOptions } from '../utils/prepareChoiceOptions';
+    import { toArray } from '../utils/toArray';
 
     defineOptions({ inheritAttrs: false });
 
     defineSlots<{
-        default?: (props: {
-            options: ComputedChoiceOption[];
-            input: Component;
-        }) => any;
+        default?: ChoiceDefaultSlot;
     }>();
 
     type ModelValue = ChoiceValue | ChoiceValue[] | null | undefined;

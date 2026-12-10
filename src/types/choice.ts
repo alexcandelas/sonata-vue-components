@@ -1,3 +1,5 @@
+import type { Component } from 'vue';
+
 export type ChoiceValue = string | number | boolean;
 
 export type ChoiceOptionValue = string | number;
@@ -18,3 +20,8 @@ export interface ComputedChoiceOption {
     label: string;
     disabled: boolean;
 }
+
+export type ChoiceDefaultSlot = (props: {
+    options: ComputedChoiceOption[];
+    input: Component;
+}) => any;
