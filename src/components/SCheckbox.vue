@@ -1,7 +1,7 @@
 <template>
     <template v-if="hasOptions">
         <slot :options="computedOptions" :input="CheckboxVnode">
-            <fieldset v-bind="$attrs" :disabled="disabled">
+            <fieldset v-bind="$attrs" :disabled="disabled" :aria-describedby="describedBy">
                 <legend :class="legendClass">{{ label }}</legend>
                 <label
                     v-for="{ label: optionLabel, value, disabled } in computedOptions"
@@ -16,11 +16,23 @@
     </template>
 
     <label v-else-if="hasLabel" :class="['choice-label', labelClass]" v-bind="$attrs">
-        <CheckboxVnode :class="inputClass" :value="computedValue" :disabled="disabled" />
+        <CheckboxVnode
+            :class="inputClass"
+            :value="computedValue"
+            :disabled="disabled"
+            :aria-describedby="describedBy"
+        />
         {{ label }}
     </label>
 
-    <CheckboxVnode v-else :class="inputClass" :value="computedValue" :disabled="disabled" v-bind="$attrs" />
+    <CheckboxVnode
+        v-else
+        :class="inputClass"
+        :value="computedValue"
+        :disabled="disabled"
+        v-bind="$attrs"
+        :aria-describedby="describedBy"
+    />
 </template>
 
 <script setup lang="ts">
@@ -122,7 +134,6 @@
                     checked: isLooselyChecked(internalState.value, hasOptions.value),
                     name: internalState.name,
                     'aria-invalid': hasErrors.value ? 'true' : null,
-                    'aria-describedby': describedBy.value,
 
                     onChange: (event: InputEvent) => {
                         const input = event.target as HTMLInputElement | null;

@@ -1,6 +1,6 @@
 <template>
     <slot :options="computedOptions" :input="RadioVnode">
-        <fieldset v-bind="$attrs" :disabled="disabled">
+        <fieldset v-bind="$attrs" :disabled="disabled" :aria-describedby="describedBy">
             <legend :class="legendClass">{{ label }}</legend>
             <label
                 v-for="{ label: optionLabel, value, disabled } in computedOptions"
@@ -95,7 +95,6 @@
                     checked: internalState.value != null && String(internalState.value) === String(vnodeProps.value),
                     name: internalState.name,
                     'aria-invalid': hasErrors.value ? 'true' : null,
-                    'aria-describedby': describedBy.value,
 
                     onChange: (event: InputEvent) => {
                         const input = event.target as HTMLInputElement | null;
