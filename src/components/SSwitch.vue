@@ -40,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-    import { computed, useTemplateRef, watch } from 'vue';
+    import { computed, type HTMLAttributes, useTemplateRef, watch } from 'vue';
     import { useFieldInternalState } from '../composables/fieldInternalState';
     import { useFieldRegistration } from '../composables/fieldRegistration';
     import { useFieldValidation } from '../composables/fieldValidation';
@@ -51,8 +51,8 @@
     interface SwitchFieldProps extends FieldProps<ModelValue> {
         disabled?: boolean;
         animate?: boolean | 'simple' | 'custom';
-        onClass?: string;
-        offClass?: string;
+        onClass?: HTMLAttributes['class'];
+        offClass?: HTMLAttributes['class'];
         ariaLabel?: string;
         ariaLabelledby?: string;
     }

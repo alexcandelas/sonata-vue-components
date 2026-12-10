@@ -37,7 +37,7 @@
 
 <script setup lang="ts">
     import { isObject, kebabCase } from 'sonatacss/utils';
-    import { type Component, computed, defineComponent, h, type PropType } from 'vue';
+    import { type Component, computed, defineComponent, h, type HTMLAttributes, type PropType } from 'vue';
     import { useFieldInternalState } from '../composables/fieldInternalState';
     import { useFieldRegistration } from '../composables/fieldRegistration';
     import { useFieldValidation } from '../composables/fieldValidation';
@@ -67,9 +67,9 @@
         value?: ChoiceValue;
         falseValue?: ChoiceValue | [] | null;
         options?: ChoiceOptionsProp;
-        labelClass?: string;
-        legendClass?: string;
-        inputClass?: string;
+        labelClass?: HTMLAttributes['class'];
+        legendClass?: HTMLAttributes['class'];
+        inputClass?: HTMLAttributes['class'];
         disabled?: boolean;
     }
 
