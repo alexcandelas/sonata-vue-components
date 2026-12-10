@@ -2,11 +2,10 @@
     <span
         :class="[
             'form-switch',
+            internalState.value ? onClass : offClass,
             {
                 'form-switch--no-motion': animation === 'none',
                 'form-switch--invalid': hasErrors,
-                [onClass ?? '']: !!internalState.value,
-                [offClass ?? '']: !internalState.value,
             },
         ]"
         ref="switch"
