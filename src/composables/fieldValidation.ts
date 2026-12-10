@@ -23,7 +23,7 @@ export function useFieldValidation(
         const ids = [props.ariaDescribedby];
 
         if (hasErrors.value && props.describedByValidationErrors) {
-            ids.push(internalState.errorsId);
+            ids.unshift(internalState.errorsId);
         }
 
         return ids.filter(Boolean).join(' ') || undefined;
