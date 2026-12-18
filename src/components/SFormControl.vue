@@ -73,7 +73,7 @@
 
     interface FormControlProps<T extends FormControlType> {
         name: string;
-        type: T;
+        type?: T;
         id?: string;
         label?: string;
         help?: string | string[];
@@ -108,7 +108,7 @@
     const props = defineProps<FormControlProps<T>>();
 
     // Component type
-    const normalizedType = computed(() => props.type.toLowerCase());
+    const normalizedType = computed(() => props.type?.toLowerCase() ?? 'text');
 
     const isTextField = computed(() => (TEXT_TYPES as readonly string[]).includes(normalizedType.value));
 
